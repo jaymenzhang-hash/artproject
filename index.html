@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A quiet studio for building drawing skill through practice and thoughtful critique.">
+  <title>Contour — Drawing practice studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◒</span><span>CONTOUR</span><button class="points-button" id="shopButton">Spend points</button></div>
+    <div class="session"><span class="session-dot"></span><span id="sessionLabel">Practice session</span><button class="icon-button" id="resetSession" title="Start a new session" aria-label="Start a new session">↻</button></div>
+    <div class="profile"><span class="level-label" title="Your level rises every 100 points">LEVEL <strong id="levelValue">01</strong></span><span class="score-pill"><span id="scoreValue">0</span> pts</span><span class="avatar">A</span></div>
+  </header>
+
+  <main class="studio-shell">
+    <aside class="left-rail panel">
+      <div class="panel-heading"><div><p class="eyebrow">Studio plan</p><h2>Today’s studies</h2></div><button class="text-button" id="shuffleTask">Refresh</button></div>
+      <div class="progress-card"><div class="progress-top"><span>Daily practice</span><strong id="dailyProgressText">1 of 3</strong></div><div class="progress-track"><span id="dailyProgressBar"></span></div><p>Small studies build a steadier hand.</p></div>
+      <div class="task-list" id="taskList"></div>
+      <div class="left-note"><span class="note-line"></span><p>Take your time. A clear drawing is more useful than a quick finish.</p></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspace-head"><div><p class="eyebrow">Open canvas</p><h1>Make a study</h1></div><div class="canvas-meta"><span id="canvasStatus">Unsaved study</span><button class="save-button" id="saveButton" title="Keep a copy of this drawing in this browser">Save locally</button></div></div>
+      <div class="canvas-wrap"><canvas id="drawingCanvas" aria-label="Drawing canvas"></canvas><div class="canvas-hint" id="canvasHint"><span class="hint-glyph">＋</span><span>Begin with a light gesture</span></div></div>
+      <div class="toolbar">
+        <div class="tool-group"><span class="toolbar-label">Brush</span><button class="tool-button active" data-tool="pencil"><span class="tool-icon pencil-icon"></span>Pencil</button><button class="tool-button" data-tool="ink"><span class="tool-icon ink-icon"></span>Ink</button><button class="tool-button" data-tool="marker"><span class="tool-icon marker-icon"></span>Marker</button><button class="tool-button" data-tool="eraser"><span class="tool-icon eraser-icon"></span>Eraser</button></div>
+        <div class="tool-group"><span class="toolbar-label">Weight</span><input id="sizeRange" type="range" min="1" max="32" value="5" aria-label="Brush size"><span class="value-readout" id="sizeValue">05 px</span></div>
+        <div class="tool-group"><span class="toolbar-label">Opacity</span><input id="opacityRange" type="range" min="10" max="100" value="100" aria-label="Brush opacity"><span class="value-readout" id="opacityValue">100%</span></div>
+        <div class="tool-group color-group"><span class="toolbar-label">Tone</span><button class="swatch active" data-color="#1c2528" style="--swatch:#1c2528" aria-label="Charcoal"></button><button class="swatch" data-color="#7d4638" style="--swatch:#7d4638" aria-label="Umber"></button><button class="swatch" data-color="#526a63" style="--swatch:#526a63" aria-label="Sage"></button><button class="swatch" data-color="#c8b89f" style="--swatch:#c8b89f" aria-label="Sand"></button><input type="color" id="customColor" value="#1c2528" aria-label="Choose custom color"></div>
+        <div class="tool-group actions"><button class="utility-button" id="paperToggle" title="Switch between paper colors you have unlocked">Paper: default</button><button class="utility-button" id="undoButton" title="Undo">Undo</button><button class="utility-button" id="clearButton">Clear canvas</button></div>
+      </div>
+      <div class="canvas-footer"><span><kbd>⌘</kbd> + <kbd>Z</kbd> to undo</span><span id="strokeCount">0 strokes</span></div>
+    </section>
+
+    <aside class="right-rail panel">
+      <div class="panel-heading"><div><p class="eyebrow">Review desk</p><h2>What are you drawing?</h2></div><span class="status-chip"><span></span> Ready</span></div>
+      <label class="field-label" for="subjectInput">Subject or intention</label><input class="subject-input" id="subjectInput" value="a simple circle" placeholder="e.g. a seated figure, an apple">
+      <p class="field-help">Name the subject plainly. Your review compares the marks on the canvas with this intention.</p>
+      <button class="review-button" id="reviewButton"><span>Submit for review</span><span class="arrow">→</span></button>
+      <div class="review-divider"><span>Latest review</span><span id="reviewTime">Not submitted yet</span></div>
+      <div class="review-card" id="reviewCard"><div class="review-empty"><span class="empty-mark">◌</span><p>Your critique will appear here after you submit a study.</p></div></div>
+      <div class="review-footer"><span>Reviews are private to this browser</span><button class="text-button" id="settingsButton">API settings</button></div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="shopDialog"><div class="settings-form"><div class="dialog-head"><div><p class="eyebrow">Points shop</p><h2>Use your points</h2></div><button class="dialog-close" id="shopClose" aria-label="Close">×</button></div><p class="dialog-copy">Spend points on small studio comforts. Your drawings and level stay safe.</p><div class="shop-list"><button class="shop-item" data-cost="100" data-reward="Warm paper"><span><strong>Warm paper</strong><small>A softer canvas background</small></span><b>100 pts</b></button><button class="shop-item" data-cost="160" data-reward="Cool paper"><span><strong>Cool paper</strong><small>A quiet blue-gray canvas background</small></span><b>160 pts</b></button><button class="shop-item" data-cost="220" data-reward="Extra task"><span><strong>Extra task</strong><small>Add one more study today</small></span><b>220 pts</b></button></div><p class="shop-balance">Available: <strong id="shopBalance">0</strong> points</p></div></dialog>
+  <dialog id="settingsDialog"><form method="dialog" class="settings-form"><div class="dialog-head"><div><p class="eyebrow">Connection</p><h2>Review settings</h2></div><button class="dialog-close" value="cancel" aria-label="Close">×</button></div><p class="dialog-copy">Add an API key only on a private deployment. GitHub Pages cannot keep secrets server-side, so the offline reviewer remains the safe default.</p><label class="field-label" for="apiKeyInput">OpenAI API key (optional)</label><input class="subject-input" id="apiKeyInput" type="password" placeholder="sk-…"><label class="field-label" for="modelInput">Model</label><select class="subject-input" id="modelInput"><option value="gpt-4o-mini">gpt-4o-mini</option><option value="gpt-4.1-mini">gpt-4.1-mini</option></select><div class="dialog-actions"><button class="utility-button" value="cancel">Cancel</button><button class="review-button compact" id="saveSettings" value="default">Save settings <span>→</span></button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
